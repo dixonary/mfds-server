@@ -34,7 +34,7 @@ purposes, otherwise you'll be testing against the live server :)
 The DSCR supports a message corresponding to broadcast text, plus a number of auxiliary messages that can be sent. All messages are of this exact format:
 
 ```hs
-/[A-Z](,-?[0-9])+/
+/[A-Z](,-?[0-9]+)+/
 ```
 
 That is, an uppercase latin letter (the SIGNIFIER) followed by a comma, then one or more comma-separated integers, which can be positive, negative or 0.
