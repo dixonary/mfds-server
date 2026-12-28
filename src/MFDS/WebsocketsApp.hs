@@ -29,7 +29,7 @@ import Data.Time
 (Enforced by the client as well - make sure the two values stay in sync.)
 -}
 maxSignals :: Integer
-maxSignals = 2000
+maxSignals = 3000
 
 data ServerState = ServerState
   { clients :: Map CallSign WS.Connection
