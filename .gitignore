@@ -1,4 +1,6 @@
 dist-newstyle
 messages.log
+/.idea
+
 # Nix made symlink
 result
