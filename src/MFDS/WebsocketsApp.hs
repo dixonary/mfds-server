@@ -185,10 +185,12 @@ runChat state pending = do
       digs <- "S," *> (decimal `sepBy` ",")
       case digs of
         -- Reconnect
-        [x, 0] -> pure $ SetCallSign (CallSign x) True
+        [x, 0] | x >= 0 && x < 4096
+          -> pure $ SetCallSign (CallSign x) True
         -- Standard join
-        [x] -> pure $ SetCallSign (CallSign x) False
-        _ -> fail "Invalid join message: expected 1 or 2 signals only"
+        [x] | x >= 0 && x < 4096 
+          -> pure $ SetCallSign (CallSign x) False
+        _ -> fail "Invalid join message"
     pmsg = do
       m <- ("M," *> (signed space decimal `sepBy` ","))
       if length m > fromIntegral maxSignals
