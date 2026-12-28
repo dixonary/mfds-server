@@ -1,4 +1,4 @@
-# Deep Space Communication Relay (DSRC)
+# Deep Space Communication Relay (DSCR)
 
 DSRC is a chat client and server for communication through signals 
 as defined in the game Message From Deep Space.
