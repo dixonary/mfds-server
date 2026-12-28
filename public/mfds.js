@@ -6,7 +6,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 // GLOBAL CONSTANTS
 
 // Max length of a message
-const maxSignals = 2000;
+const maxSignals = 3000;
 // Max length after which we truncate messages by default
 const truncateSignals = 100;
 
@@ -764,7 +764,7 @@ const copyMessage = (rawSignals) => {
   let content;
   if (rawSignals) {
     content = rawContent
-      .map(x => (x >= 0 ? x.toString() : ("|" + x)))
+      .map(x => ("|" + x))
       .join(" ");
   }
   else {
@@ -845,8 +845,11 @@ const parseText = (text) => {
     // ... in base 10 :(
     const numStr = text.slice(ix).match(/^\d+/)?.[0];
     if (numStr) {
-      const num = parseInt(numStr, 10);
-      signals.push(num);
+      for (let i = 0; i < numStr.length; i++) {
+        const digit = numStr.charAt(i);
+        const num = parseInt(digit, 10);
+        signals.push(num);
+      }
       ix += numStr.length;
       continue;
     }
